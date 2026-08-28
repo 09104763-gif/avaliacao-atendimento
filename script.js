@@ -22,7 +22,7 @@ const setor = formatarSetor(setorRecebido);
 
 function logoSenai() {
     return `
-        <img src="logo-senai.png" alt="Logo SENAI" class="logo">
+        <img src="logo.png" alt="Logo SENAI" class="logo">
     `;
 }
 
