@@ -1,0 +1,166 @@
+body {
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background-color: #f4f4f4;
+}
+
+.container {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+
+    box-sizing: border-box;
+}
+
+h1 {
+    text-align: center;
+
+    font-size: 38px;
+
+    margin-bottom: 30px;
+}
+
+p {
+    text-align: center;
+}
+
+.avaliacoes {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 22px;
+
+    flex-wrap: wrap;
+}
+
+button {
+    width: 150px;
+    height: 150px;
+
+    border: none;
+
+    border-radius: 22px;
+
+    background-color: white;
+
+    font-size: 56px;
+
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+
+    transition: 0.2s;
+}
+
+button span {
+    font-size: 20px;
+
+    margin-top: 12px;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+.motivos {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+    width: 100%;
+
+    max-width: 500px;
+}
+
+.botao-motivo {
+    width: 100%;
+    height: 65px;
+
+    font-size: 20px;
+
+    border-radius: 15px;
+}
+
+.botao-motivo:hover {
+    transform: scale(1.03);
+}
+
+.texto-apoio {
+    font-size: 18px;
+
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+textarea {
+    width: 100%;
+    max-width: 600px;
+
+    height: 160px;
+
+    padding: 18px;
+
+    box-sizing: border-box;
+
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+
+    border: 1px solid #cccccc;
+    border-radius: 15px;
+
+    resize: none;
+
+    outline: none;
+}
+
+textarea:focus {
+    border: 2px solid #555555;
+}
+
+.acoes-comentario {
+    display: flex;
+
+    gap: 15px;
+
+    margin-top: 25px;
+}
+
+.botao-acao,
+.botao-pular {
+    width: 180px;
+    height: 60px;
+
+    font-size: 20px;
+
+    border-radius: 15px;
+}
+
+.botao-acao {
+    background-color: #ffffff;
+}
+
+.botao-pular {
+    background-color: #e2e2e2;
+}
+.logo {
+    width: 220px;
+    max-width: 70%;
+    margin-bottom: 25px;
+}
