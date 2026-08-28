@@ -17,30 +17,46 @@ const setorRecebido = parametros.get("setor");
 const setor = formatarSetor(setorRecebido);
 
 // ================================
+// LOGO
+// ================================
+
+function logoSenai() {
+    return `
+        <img src="logo-senai.png" alt="Logo SENAI" class="logo">
+    `;
+}
+
+// ================================
 // FLUXO DA AVALIAÇÃO
 // ================================
 
 function avaliar(nota) {
 
     notaSelecionada = nota;
+    motivoSelecionado = "";
 
     if (nota <= 3) {
 
-        mostrarMotivos();
+        mostrarMotivosNegativos();
 
     } else {
 
-        finalizarAvaliacao("");
+        mostrarMotivosPositivos();
 
     }
 }
 
-function mostrarMotivos() {
+// ================================
+// MOTIVOS NEGATIVOS
+// ================================
+
+function mostrarMotivosNegativos() {
 
     const container = document.querySelector(".container");
 
     container.innerHTML = `
-    ${logoSenai()}
+        ${logoSenai()}
+
         <h1>O que podemos melhorar?</h1>
 
         <div class="motivos">
@@ -49,7 +65,7 @@ function mostrarMotivos() {
                 Tempo de espera
             </button>
 
-            <button class="botao-motivo" onclick="selecionarMotivo('Cordialidade')">
+            <button class="botao-motivo" onclick="selecionarMotivo('Cordialidade no atendimento')">
                 Cordialidade no atendimento
             </button>
 
@@ -73,6 +89,53 @@ function mostrarMotivos() {
     `;
 }
 
+// ================================
+// MOTIVOS POSITIVOS
+// ================================
+
+function mostrarMotivosPositivos() {
+
+    const container = document.querySelector(".container");
+
+    container.innerHTML = `
+        ${logoSenai()}
+
+        <h1>O que você mais gostou no atendimento?</h1>
+
+        <div class="motivos">
+
+            <button class="botao-motivo" onclick="selecionarMotivo('Agilidade no atendimento')">
+                Agilidade no atendimento
+            </button>
+
+            <button class="botao-motivo" onclick="selecionarMotivo('Cordialidade no atendimento')">
+                Cordialidade no atendimento
+            </button>
+
+            <button class="botao-motivo" onclick="selecionarMotivo('Clareza das informações')">
+                Clareza das informações
+            </button>
+
+            <button class="botao-motivo" onclick="selecionarMotivo('Problema resolvido')">
+                Problema resolvido
+            </button>
+
+            <button class="botao-motivo" onclick="selecionarMotivo('Organização')">
+                Organização
+            </button>
+
+            <button class="botao-motivo" onclick="selecionarMotivo('Outro')">
+                Outro
+            </button>
+
+        </div>
+    `;
+}
+
+// ================================
+// SELEÇÃO DO MOTIVO
+// ================================
+
 function selecionarMotivo(motivo) {
 
     motivoSelecionado = motivo;
@@ -80,12 +143,17 @@ function selecionarMotivo(motivo) {
     mostrarComentario();
 }
 
+// ================================
+// COMENTÁRIO OPCIONAL
+// ================================
+
 function mostrarComentario() {
 
     const container = document.querySelector(".container");
 
     container.innerHTML = `
-    ${logoSenai()}
+        ${logoSenai()}
+
         <h1>Deseja deixar um comentário?</h1>
 
         <p class="texto-apoio">
@@ -94,7 +162,7 @@ function mostrarComentario() {
 
         <textarea
             id="comentario"
-            placeholder="Escreva aqui sua sugestão ou comentário..."
+            placeholder="Escreva aqui seu comentário..."
             maxlength="500"
         ></textarea>
 
@@ -127,7 +195,7 @@ function enviarSemComentario() {
 }
 
 // ================================
-// FINALIZAÇÃO E ENVIO
+// FINALIZAÇÃO
 // ================================
 
 async function finalizarAvaliacao(comentario) {
@@ -151,7 +219,7 @@ async function finalizarAvaliacao(comentario) {
 }
 
 // ================================
-// CRIAÇÃO DO PACOTE
+// PACOTE DA AVALIAÇÃO
 // ================================
 
 function criarPacoteAvaliacao(comentario) {
@@ -187,7 +255,6 @@ async function enviarParaSupabase(avaliacao) {
                 headers: {
                     "Content-Type": "application/json",
                     "apikey": SUPABASE_KEY,
-                    "Authorization": `Bearer ${SUPABASE_KEY}`,
                     "Prefer": "return=minimal"
                 },
 
@@ -256,15 +323,16 @@ function formatarSetor(valor) {
     if (!valor) {
         return "Não informado";
     }
+
     const setores = {
-    supervisao: "Pedagogia",
-    pedagogia: "Pedagogia",
-    secretaria: "Secretaria",
-    biblioteca: "Biblioteca",
-    coordenacao: "Coordenação",
-    portaria: "Portaria"
-};
-    
+        supervisao: "Pedagogia",
+        pedagogia: "Pedagogia",
+        secretaria: "Secretaria",
+        biblioteca: "Biblioteca",
+        coordenacao: "Coordenação",
+        portaria: "Portaria"
+    };
+
     const valorNormalizado = valor.toLowerCase();
 
     return setores[valorNormalizado] || valor;
@@ -279,7 +347,8 @@ function mostrarAgradecimento() {
     const container = document.querySelector(".container");
 
     container.innerHTML = `
-    ${logoSenai()}
+        ${logoSenai()}
+
         <h1>Obrigado pela sua avaliação!</h1>
 
         <p style="font-size: 24px;">
@@ -299,6 +368,8 @@ function mostrarErro() {
     const container = document.querySelector(".container");
 
     container.innerHTML = `
+        ${logoSenai()}
+
         <h1>Não foi possível registrar a avaliação.</h1>
 
         <p style="font-size: 22px;">
@@ -311,11 +382,4 @@ function mostrarErro() {
         location.reload();
 
     }, 4000);
-
-}
-
-function logoSenai() {
-    return `
-        <img src="logo.png" alt="Logo SENAI" class="logo">
-    `;
 }
