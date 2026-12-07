@@ -1,3 +1,29 @@
+let wakeLock = null;
+
+async function manterTelaLigada() {
+  if (!("wakeLock" in navigator)) {
+    console.log("Wake Lock não suportado.");
+    return;
+  }
+
+  try {
+    wakeLock = await navigator.wakeLock.request("screen");
+    console.log("Tela mantida ativa.");
+  } catch (erro) {
+    console.log("Erro ao ativar Wake Lock:", erro);
+  }
+}
+
+document.addEventListener("visibilitychange", async () => {
+  if (
+    document.visibilityState === "visible" &&
+    (!wakeLock || wakeLock.released)
+  ) {
+    await manterTelaLigada();
+  }
+});
+
+manterTelaLigada();
 let notaSelecionada = 0;
 let motivoSelecionado = "";
 
