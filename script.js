@@ -1,563 +1,385 @@
 let notaSelecionada = 0;
 let motivoSelecionado = "";
-let wakeLock = null;
 
-// ======================================================
+// ================================
 // CONFIGURAÇÃO DO SUPABASE
-// ======================================================
+// ================================
 
 const SUPABASE_URL = "https://mbahrexbdjiafiptdkti.supabase.co";
-const SUPABASE_KEY =
-  "sb_publishable_cTxEAMs58WiMPVgV2jCS0w_MlOTUm4h";
+const SUPABASE_KEY = "sb_publishable_cTxEAMs58WiMPVgV2jCS0w_MlOTUm4h";
 
-
-// ======================================================
-// IDENTIFICAÇÃO DO SETOR PELA URL
-// ======================================================
+// ================================
+// IDENTIFICAÇÃO DO SETOR PELO LINK
+// ================================
 
 const parametros = new URLSearchParams(window.location.search);
 const setorRecebido = parametros.get("setor");
 const setor = formatarSetor(setorRecebido);
 
-
-// ======================================================
-// MANTER A TELA DO TABLET LIGADA
-// ======================================================
-
-async function manterTelaLigada() {
-
-  if (!("wakeLock" in navigator)) {
-    console.log("Wake Lock não suportado neste navegador.");
-    return;
-  }
-
-  try {
-
-    wakeLock = await navigator.wakeLock.request("screen");
-
-    console.log("Tela mantida ativa.");
-
-    wakeLock.addEventListener("release", () => {
-      console.log("Wake Lock foi liberado.");
-    });
-
-  } catch (erro) {
-
-    console.log(
-      "Não foi possível manter a tela ativa:",
-      erro
-    );
-
-  }
-}
-
-
-// Tenta manter a tela ligada assim que a página é aberta
-
-manterTelaLigada();
-
-
-// Se o navegador perder o Wake Lock,
-// tenta ativá-lo novamente quando a página voltar
-
-document.addEventListener(
-  "visibilitychange",
-  async () => {
-
-    if (
-      document.visibilityState === "visible" &&
-      (!wakeLock || wakeLock.released)
-    ) {
-
-      await manterTelaLigada();
-
-    }
-
-  }
-);
-
-
-// ======================================================
-// LOGO SENAI
-// ======================================================
+// ================================
+// LOGO
+// ================================
 
 function logoSenai() {
-
-  return `
-    <img
-      src="logo-senai.png"
-      alt="Logo SENAI"
-      class="logo"
-    >
-  `;
-
+    return `
+        <img src="logo.png" alt="Logo SENAI" class="logo">
+    `;
 }
 
-
-// ======================================================
-// RECEBE A NOTA ESCOLHIDA
-// ======================================================
+// ================================
+// FLUXO DA AVALIAÇÃO
+// ================================
 
 function avaliar(nota) {
 
-  notaSelecionada = nota;
-  motivoSelecionado = "";
+    notaSelecionada = nota;
+    motivoSelecionado = "";
 
-  if (nota <= 3) {
+    if (nota <= 3) {
 
-    mostrarMotivosNegativos();
+        mostrarMotivosNegativos();
 
-  } else {
+    } else {
 
-    mostrarMotivosPositivos();
+        mostrarMotivosPositivos();
 
-  }
-
+    }
 }
 
-
-// ======================================================
-// MOTIVOS DAS AVALIAÇÕES NEGATIVAS
-// ======================================================
+// ================================
+// MOTIVOS NEGATIVOS
+// ================================
 
 function mostrarMotivosNegativos() {
 
-  const container = document.querySelector(".container");
+    const container = document.querySelector(".container");
 
-  container.innerHTML = `
+    container.innerHTML = `
+        ${logoSenai()}
 
-    ${logoSenai()}
+        <h1>O que podemos melhorar?</h1>
 
-    <h2>O que podemos melhorar?</h2>
+        <div class="motivos">
 
-    <div class="motivos">
+            <button class="botao-motivo" onclick="selecionarMotivo('Tempo de espera')">
+                Tempo de espera
+            </button>
 
-      <button
-        onclick="selecionarMotivo('Tempo de espera')">
-        Tempo de espera
-      </button>
+            <button class="botao-motivo" onclick="selecionarMotivo('Cordialidade no atendimento')">
+                Cordialidade no atendimento
+            </button>
 
-      <button
-        onclick="selecionarMotivo('Cordialidade no atendimento')">
-        Cordialidade no atendimento
-      </button>
+            <button class="botao-motivo" onclick="selecionarMotivo('Clareza das informações')">
+                Clareza das informações
+            </button>
 
-      <button
-        onclick="selecionarMotivo('Clareza das informações')">
-        Clareza das informações
-      </button>
+            <button class="botao-motivo" onclick="selecionarMotivo('Problema não resolvido')">
+                Problema não resolvido
+            </button>
 
-      <button
-        onclick="selecionarMotivo('Problema não resolvido')">
-        Problema não resolvido
-      </button>
+            <button class="botao-motivo" onclick="selecionarMotivo('Organização')">
+                Organização
+            </button>
 
-      <button
-        onclick="selecionarMotivo('Organização')">
-        Organização
-      </button>
+            <button class="botao-motivo" onclick="selecionarMotivo('Outro')">
+                Outro
+            </button>
 
-      <button
-        onclick="selecionarMotivo('Outro')">
-        Outro
-      </button>
-
-    </div>
-
-  `;
-
+        </div>
+    `;
 }
 
-
-// ======================================================
-// MOTIVOS DAS AVALIAÇÕES POSITIVAS
-// ======================================================
+// ================================
+// MOTIVOS POSITIVOS
+// ================================
 
 function mostrarMotivosPositivos() {
 
-  const container = document.querySelector(".container");
+    const container = document.querySelector(".container");
 
-  container.innerHTML = `
+    container.innerHTML = `
+        ${logoSenai()}
 
-    ${logoSenai()}
+        <h1>O que você mais gostou no atendimento?</h1>
 
-    <h2>O que você mais gostou no atendimento?</h2>
+        <div class="motivos">
 
-    <div class="motivos">
+            <button class="botao-motivo" onclick="selecionarMotivo('Agilidade no atendimento')">
+                Agilidade no atendimento
+            </button>
 
-      <button
-        onclick="selecionarMotivo('Agilidade no atendimento')">
-        Agilidade no atendimento
-      </button>
+            <button class="botao-motivo" onclick="selecionarMotivo('Cordialidade no atendimento')">
+                Cordialidade no atendimento
+            </button>
 
-      <button
-        onclick="selecionarMotivo('Cordialidade no atendimento')">
-        Cordialidade no atendimento
-      </button>
+            <button class="botao-motivo" onclick="selecionarMotivo('Clareza das informações')">
+                Clareza das informações
+            </button>
 
-      <button
-        onclick="selecionarMotivo('Clareza das informações')">
-        Clareza das informações
-      </button>
+            <button class="botao-motivo" onclick="selecionarMotivo('Problema resolvido')">
+                Problema resolvido
+            </button>
 
-      <button
-        onclick="selecionarMotivo('Problema resolvido')">
-        Problema resolvido
-      </button>
+            <button class="botao-motivo" onclick="selecionarMotivo('Organização')">
+                Organização
+            </button>
 
-      <button
-        onclick="selecionarMotivo('Organização')">
-        Organização
-      </button>
+            <button class="botao-motivo" onclick="selecionarMotivo('Outro')">
+                Outro
+            </button>
 
-      <button
-        onclick="selecionarMotivo('Outro')">
-        Outro
-      </button>
-
-    </div>
-
-  `;
-
+        </div>
+    `;
 }
 
-
-// ======================================================
-// SELECIONA O MOTIVO
-// ======================================================
+// ================================
+// SELEÇÃO DO MOTIVO
+// ================================
 
 function selecionarMotivo(motivo) {
 
-  motivoSelecionado = motivo;
+    motivoSelecionado = motivo;
 
-  mostrarComentario();
-
+    mostrarComentario();
 }
 
-
-// ======================================================
-// TELA DE COMENTÁRIO
-// ======================================================
+// ================================
+// COMENTÁRIO OPCIONAL
+// ================================
 
 function mostrarComentario() {
 
-  const container = document.querySelector(".container");
+    const container = document.querySelector(".container");
 
-  container.innerHTML = `
+    container.innerHTML = `
+        ${logoSenai()}
 
-    ${logoSenai()}
+        <h1>Deseja deixar um comentário?</h1>
 
-    <h2>Deseja deixar um comentário?</h2>
+        <p class="texto-apoio">
+            Este campo é opcional.
+        </p>
 
-    <textarea
-      id="comentario"
-      placeholder="Digite seu comentário..."
-      rows="5">
-    </textarea>
+        <textarea
+            id="comentario"
+            placeholder="Escreva aqui seu comentário..."
+            maxlength="500"
+        ></textarea>
 
-    <div class="botoes-comentario">
+        <div class="acoes-comentario">
 
-      <button onclick="enviarAvaliacao()">
-        Enviar
-      </button>
+            <button class="botao-acao" onclick="enviarAvaliacao()">
+                Enviar
+            </button>
 
-      <button onclick="enviarSemComentario()">
-        Pular
-      </button>
+            <button class="botao-pular" onclick="enviarSemComentario()">
+                Pular
+            </button>
 
-    </div>
-
-  `;
-
+        </div>
+    `;
 }
-
-
-// ======================================================
-// ENVIO COM COMENTÁRIO
-// ======================================================
 
 function enviarAvaliacao() {
 
-  const campoComentario =
-    document.getElementById("comentario");
+    const campoComentario = document.getElementById("comentario");
 
-  const comentario =
-    campoComentario.value.trim();
+    const comentario = campoComentario.value.trim();
 
-  finalizarAvaliacao(comentario);
-
+    finalizarAvaliacao(comentario);
 }
-
-
-// ======================================================
-// ENVIO SEM COMENTÁRIO
-// ======================================================
 
 function enviarSemComentario() {
 
-  finalizarAvaliacao("");
-
+    finalizarAvaliacao("");
 }
 
-
-// ======================================================
-// FINALIZA A AVALIAÇÃO
-// ======================================================
+// ================================
+// FINALIZAÇÃO
+// ================================
 
 async function finalizarAvaliacao(comentario) {
 
-  const avaliacao =
-    criarPacoteAvaliacao(comentario);
+    const avaliacao = criarPacoteAvaliacao(comentario);
 
-  console.log("PACOTE DA AVALIAÇÃO:");
+    console.log("PACOTE DA AVALIAÇÃO:");
+    console.log(avaliacao);
 
-  console.log(avaliacao);
+    const sucesso = await enviarParaSupabase(avaliacao);
 
-  const sucesso =
-    await enviarParaSupabase(avaliacao);
+    if (sucesso) {
 
-  if (sucesso) {
+        mostrarAgradecimento();
 
-    mostrarAgradecimento();
+    } else {
 
-  } else {
+        mostrarErro();
 
-    mostrarErro();
-
-  }
-
+    }
 }
 
-
-// ======================================================
-// MONTA OS DADOS QUE SERÃO ENVIADOS
-// ======================================================
+// ================================
+// PACOTE DA AVALIAÇÃO
+// ================================
 
 function criarPacoteAvaliacao(comentario) {
 
-  return {
+    return {
 
-    setor: setor,
+        setor: setor,
 
-    nota: notaSelecionada,
+        nota: notaSelecionada,
 
-    classificacao:
-      obterClassificacao(notaSelecionada),
+        classificacao: obterClassificacao(notaSelecionada),
 
-    motivo: motivoSelecionado,
+        motivo: motivoSelecionado,
 
-    comentario: comentario
+        comentario: comentario
 
-  };
-
+    };
 }
 
-
-// ======================================================
-// ENVIA PARA O SUPABASE
-// ======================================================
+// ================================
+// ENVIO PARA O SUPABASE
+// ================================
 
 async function enviarParaSupabase(avaliacao) {
 
-  try {
+    try {
 
-    const resposta = await fetch(
+        const resposta = await fetch(
+            `${SUPABASE_URL}/rest/v1/avaliacoes`,
+            {
+                method: "POST",
 
-      `${SUPABASE_URL}/rest/v1/avaliacoes`,
+                headers: {
+                    "Content-Type": "application/json",
+                    "apikey": SUPABASE_KEY,
+                    "Prefer": "return=minimal"
+                },
 
-      {
+                body: JSON.stringify(avaliacao)
+            }
+        );
 
-        method: "POST",
+        if (!resposta.ok) {
 
-        headers: {
+            const erro = await resposta.text();
 
-          "Content-Type": "application/json",
+            console.error("Erro do Supabase:");
+            console.error(erro);
 
-          "apikey": SUPABASE_KEY,
+            return false;
+        }
 
-          "Prefer": "return=minimal"
+        console.log("Avaliação salva com sucesso!");
 
-        },
+        return true;
 
-        body: JSON.stringify(avaliacao)
+    } catch (erro) {
 
-      }
+        console.error("Erro de conexão:");
+        console.error(erro);
 
-    );
-
-
-    if (!resposta.ok) {
-
-      const erro =
-        await resposta.text();
-
-      console.error(
-        "Erro do Supabase:"
-      );
-
-      console.error(erro);
-
-      return false;
-
+        return false;
     }
-
-
-    console.log(
-      "Avaliação salva com sucesso!"
-    );
-
-    return true;
-
-
-  } catch (erro) {
-
-    console.error(
-      "Erro de conexão:"
-    );
-
-    console.error(erro);
-
-    return false;
-
-  }
-
 }
 
-
-// ======================================================
-// CLASSIFICAÇÃO DA NOTA
-// ======================================================
+// ================================
+// CLASSIFICAÇÃO
+// ================================
 
 function obterClassificacao(nota) {
 
-  switch (nota) {
+    if (nota === 1) {
+        return "Péssimo";
+    }
 
-    case 1:
-      return "Péssimo";
+    if (nota === 2) {
+        return "Ruim";
+    }
 
-    case 2:
-      return "Ruim";
+    if (nota === 3) {
+        return "Regular";
+    }
 
-    case 3:
-      return "Regular";
+    if (nota === 4) {
+        return "Bom";
+    }
 
-    case 4:
-      return "Bom";
+    if (nota === 5) {
+        return "Excelente";
+    }
 
-    case 5:
-      return "Excelente";
-
-    default:
-      return "";
-
-  }
-
+    return "";
 }
 
+// ================================
+// FORMATAÇÃO DO SETOR
+// ================================
 
-// ======================================================
-// FORMATA O SETOR RECEBIDO PELA URL
-// ======================================================
+function formatarSetor(valor) {
 
-function formatarSetor(setorRecebido) {
+    if (!valor) {
+        return "Não informado";
+    }
 
-  const setores = {
+    const setores = {
+        supervisao: "Pedagogia",
+        pedagogia: "Pedagogia",
+        secretaria: "Secretaria",
+        biblioteca: "Biblioteca",
+        coordenacao: "Coordenação",
+        portaria: "Portaria"
+    };
 
-    supervisao: "Pedagogia",
+    const valorNormalizado = valor.toLowerCase();
 
-    pedagogia: "Pedagogia",
-
-    secretaria: "Secretaria",
-
-    biblioteca: "Biblioteca",
-
-    coordenacao: "Coordenação",
-
-    portaria: "Portaria"
-
-  };
-
-
-  if (!setorRecebido) {
-
-    return "Não informado";
-
-  }
-
-
-  const setorFormatado =
-    setores[setorRecebido.toLowerCase()];
-
-
-  return setorFormatado ||
-    setorRecebido;
-
+    return setores[valorNormalizado] || valor;
 }
 
-
-// ======================================================
-// TELA DE AGRADECIMENTO
-// ======================================================
+// ================================
+// TELAS FINAIS
+// ================================
 
 function mostrarAgradecimento() {
 
-  const container =
-    document.querySelector(".container");
+    const container = document.querySelector(".container");
 
+    container.innerHTML = `
+        ${logoSenai()}
 
-  container.innerHTML = `
+        <h1>Obrigado pela sua avaliação!</h1>
 
-    ${logoSenai()}
+        <p style="font-size: 24px;">
+            Sua opinião é muito importante para nós.
+        </p>
+    `;
 
-    <h2>
-      Obrigado pela sua avaliação!
-    </h2>
+    setTimeout(() => {
 
-    <p>
-      Sua opinião é muito importante para nós.
-    </p>
+        location.reload();
 
-  `;
-
-
-  setTimeout(() => {
-
-    location.reload();
-
-  }, 3000);
-
+    }, 3000);
 }
-
-
-// ======================================================
-// TELA DE ERRO
-// ======================================================
 
 function mostrarErro() {
 
-  const container =
-    document.querySelector(".container");
+    const container = document.querySelector(".container");
 
+    container.innerHTML = `
+        ${logoSenai()}
 
-  container.innerHTML = `
+        <h1>Não foi possível registrar a avaliação.</h1>
 
-    ${logoSenai()}
+        <p style="font-size: 22px;">
+            Tente novamente em alguns instantes.
+        </p>
+    `;
 
-    <h2>
-      Não foi possível registrar a avaliação.
-    </h2>
+    setTimeout(() => {
 
-    <p>
-      Tente novamente em alguns instantes.
-    </p>
+        location.reload();
 
-  `;
-
-
-  setTimeout(() => {
-
-    location.reload();
-
-  }, 4000);
-
+    }, 4000);
 }
